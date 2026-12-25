@@ -1,0 +1,266 @@
+/* Avatar animation. Coordinates in transform-origin are drawing units (the 200 × 200 canvas). */
+
+/* :where() keeps the specificity at zero, so any class that sizes an avatar
+   (a chip, a tab, a banner) wins no matter which stylesheet it lives in. */
+:where(.av) {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Gentle breathing for everyone; the goldfish floats instead. */
+.av-bob {
+  transform-origin: 100px 190px;
+  animation: av-bob 3.4s ease-in-out infinite;
+}
+@keyframes av-bob {
+  50% {
+    transform: scale(1.014, 0.98);
+  }
+}
+.av-bob--swim {
+  transform-origin: 100px 100px;
+  animation: av-swim 3.2s ease-in-out infinite;
+}
+@keyframes av-swim {
+  0%,
+  100% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(4px) rotate(2deg);
+  }
+}
+
+.av-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: av-blink 4.8s infinite;
+}
+@keyframes av-blink {
+  0%,
+  93.5%,
+  100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+.av-tail {
+  animation: av-wag 1.5s ease-in-out infinite alternate;
+}
+.av-tail--fast {
+  animation-duration: 0.3s;
+}
+@keyframes av-wag {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+.av-ear {
+  animation: av-ear 5.5s ease-in-out infinite;
+}
+.av-ear--r {
+  animation-name: av-ear-r;
+}
+@keyframes av-ear {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(7deg);
+  }
+  95% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes av-ear-r {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(-7deg);
+  }
+  95% {
+    transform: rotate(2deg);
+  }
+}
+
+.av-twitch {
+  animation: av-twitch 6s ease-in-out infinite;
+}
+@keyframes av-twitch {
+  0%,
+  88%,
+  100% {
+    transform: rotate(0);
+  }
+  92% {
+    transform: rotate(-9deg);
+  }
+  96% {
+    transform: rotate(3deg);
+  }
+}
+
+.av-wing {
+  animation: av-wing 4.2s ease-in-out infinite;
+}
+.av-wing--r {
+  animation-name: av-wing-r;
+}
+@keyframes av-wing {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0);
+  }
+  88%,
+  96% {
+    transform: rotate(14deg);
+  }
+  92% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes av-wing-r {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0);
+  }
+  88%,
+  96% {
+    transform: rotate(-14deg);
+  }
+  92% {
+    transform: rotate(-2deg);
+  }
+}
+
+.av-fin {
+  animation: av-fin 1.1s ease-in-out infinite alternate;
+}
+@keyframes av-fin {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(11deg);
+  }
+}
+
+.av-bubbles circle {
+  animation: av-bubble 3s ease-in infinite both;
+}
+@keyframes av-bubble {
+  0% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+
+.av-zzz text {
+  animation: av-zzz 2.4s ease-in-out infinite both;
+}
+@keyframes av-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(-3px, 5px);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -9px);
+  }
+}
+
+.av-hearts {
+  animation: av-float 1.3s ease-in-out infinite alternate;
+}
+@keyframes av-float {
+  from {
+    transform: translateY(2px);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+.av-drool {
+  animation: av-drool 1.8s ease-in-out infinite;
+}
+@keyframes av-drool {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ───────── The stage a pet stands on ───────── */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--r);
+  background:
+    radial-gradient(circle at 22% 24%, color-mix(in srgb, var(--surface) 55%, transparent) 0 9%, transparent 9.5%),
+    radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--surface) 45%, transparent) 0 5%, transparent 5.5%),
+    radial-gradient(circle at 86% 70%, color-mix(in srgb, var(--surface) 40%, transparent) 0 7%, transparent 7.5%),
+    linear-gradient(var(--tone-soft, var(--pink-soft)), color-mix(in srgb, var(--tone, var(--pink)) 55%, var(--tone-soft, var(--pink-soft))));
+}
+.stage .av {
+  width: 80%;
+  margin-top: 6%;
+}
+
+/* A small round portrait, cropped in on the face. */
+.portrait {
+  display: block;
+  flex: none;
+  width: var(--size, 2.75rem);
+  height: var(--size, 2.75rem);
+  overflow: hidden;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--tone-soft, var(--pink-soft));
+}
+.portrait .av {
+  width: 132%;
+  max-width: none;
+  margin: 6% 0 0 -16%;
+}
+.portrait .av-bob,
+.portrait .av-tail,
+.portrait .av-ear,
+.portrait .av-wing,
+.portrait .av-fin,
+.portrait .av-twitch {
+  animation: none;
+}
